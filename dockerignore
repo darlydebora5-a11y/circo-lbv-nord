@@ -1,0 +1,11 @@
+__pycache__/
+*.db
+*.db-*
+*.sqlite*
+documents/
+photos/
+*.xlsx
+*.xlsm
+*.pdf
+*.zip
+.env

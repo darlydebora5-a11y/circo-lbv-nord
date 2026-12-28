@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: circo-libreville-nord
+    runtime: docker
+    plan: starter
+    healthCheckPath: /sante
+    disk:
+      name: donnees
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_LOGIN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
