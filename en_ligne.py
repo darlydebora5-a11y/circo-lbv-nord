@@ -13,27 +13,63 @@ mc.DB_PATH = DATA / Path(mc.DB_PATH).name
 mc.PHOTOS_DIR = DATA / Path(mc.PHOTOS_DIR).name
 cp.DOCS = DATA / "documents"
 
+SOMBRE = "--bg:#0e1621;--surface:#162231;--surface-2:#1d2b3d;--border:#2b3c52;--text:#e8eef6;--muted:#a3b3c7;--accent:#6fd0a8;--accent-2:#93bfff;color-scheme:dark"
 cp.CSS = """
-body{display:block!important}
-.navbar{position:fixed!important;top:0;bottom:0;left:0;width:248px!important;height:100%!important;box-sizing:border-box;overflow:auto}
-.navbar .nav-link{flex:none;background:none;color:#d5e6df;text-decoration:none}.navbar .nav-link.active{background:var(--jaune);color:var(--vert-fonce)}
-.container{margin:0 0 0 248px!important;width:auto!important}
+:root{--bg:#f4f6f9;--surface:#fff;--surface-2:#edf1f6;--border:#d6dde7;--text:#14202e;--muted:#526175;--accent:#0b6b4f;--accent-2:#1d55a5;--radius:8px;--ombre:none;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){""" + SOMBRE + """}}
+:root[data-theme=dark]{""" + SOMBRE + """}
+body{display:block!important;font-size:15px}
+.navbar{position:fixed!important;top:0;bottom:0;left:0;width:256px!important;height:100%!important;box-sizing:border-box;overflow:auto;background:#0a2a22}
+.navbar .nav-link{flex:none;display:flex;gap:12px;align-items:center;min-height:42px;box-sizing:border-box;background:none;color:#cfe0da;text-decoration:none;border-radius:6px}
+.navbar .nav-link svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.navbar .nav-link:hover{background:#ffffff14;color:#fff}.navbar .nav-link.active{background:#fff;color:#0a2a22}
+.container{margin:0 0 0 256px!important;width:auto!important;max-width:1360px;padding:32px 40px}
+.page-head{border-bottom:1px solid var(--border);padding-bottom:18px}.page-head h1{font-size:28px;font-weight:700}
+.section-title{font-size:18px}
+.card,.table-wrap,.f,.chef-banner,.diaporama,.liste,.stats{border:1px solid var(--border);border-radius:8px;box-shadow:none}
+.chef-banner{border-left:4px solid var(--jaune)}.card-link:hover{transform:none;border-color:var(--accent)}
+.kpi{color:var(--text);font-variant-numeric:tabular-nums}
+.btn{border-radius:6px;min-height:40px;box-sizing:border-box}.btn-sm{min-height:34px}
+.btn-primary,.f .btn,.cmd .btn{background:#0b6b4f;border-color:#0b6b4f;color:#fff}
+.btn-primary:hover,.f .btn:hover,.cmd .btn:hover{background:#08533d;color:#fff}
+input,select,textarea{border-radius:6px;min-height:40px;box-sizing:border-box}
+:focus-visible{outline:3px solid var(--accent-2)!important;outline-offset:2px}
+th{position:sticky;top:0}td,th{padding:12px 14px}
 .cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.cmd input{flex:1;width:auto;min-width:180px;margin:0}
-.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:22px}
-.f h2,.f .large{grid-column:1/-1;margin:0}.f input[type=checkbox]{width:auto}
-.f .btn,.cmd .btn{background:var(--vert);color:#fff}
-.liste{background:var(--surface);margin-bottom:22px}.liste td{overflow-wrap:anywhere}
+.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));background:var(--surface);padding:24px;margin-bottom:22px}
+.f h2,.f .large{grid-column:1/-1;margin:0;font-size:18px}.f input[type=checkbox]{width:auto;min-height:0}
+.liste{width:100%;border-collapse:collapse;background:var(--surface);margin-bottom:22px}.liste td{overflow-wrap:anywhere}
 .filtre{max-width:320px;margin:0 0 8px}
-.note{background:var(--surface);max-width:760px;padding:28px 34px;margin-bottom:18px;border-left:6px double var(--accent);font:12pt/1.5 "Times New Roman",serif}
+.msg{position:sticky;top:12px;z-index:5}
+.note{background:var(--surface);max-width:760px;padding:32px 40px;margin-bottom:18px;border:1px solid var(--border);font:12pt/1.5 "Times New Roman",serif}
 .note .tete{text-align:center;font-weight:700}.note p{white-space:pre-wrap;text-align:justify}
-.signature{margin-top:40px;font-size:.8rem;color:var(--muted)}
-@media(max-width:900px){.navbar{position:static!important;width:100%!important;height:auto!important}.container{margin:0!important}}
+.signature{margin-top:48px;padding-top:14px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
+.evitement{position:absolute;left:-9999px}.evitement:focus{left:270px;top:8px;z-index:60;background:var(--surface);padding:10px}
+.theme{margin-top:10px;background:none;border:1px solid #ffffff40;color:#fff;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
+.connexion .navbar,.connexion .cmd{display:none}
+.connexion .container{margin:8vh auto!important;max-width:440px;padding:0 18px}
+.connexion .f{grid-template-columns:1fr;border-top:5px solid #0b6b4f;padding:32px}
+@media(max-width:900px){.navbar{position:static!important;width:100%!important;height:auto!important}.navbar .nav-foot{display:block}.container{margin:0!important;padding:20px 14px}.evitement:focus{left:8px}}
+@media print{.navbar,.cmd,.filtre{display:none!important}.container{margin:0!important}}
 """
 
 AJOUTS = """<script>document.querySelectorAll('input[name=utilisateur]').forEach(i=>{const l=i.closest('label');if(l)l.hidden=true});
 document.querySelectorAll('table').forEach(t=>{const b=t.tBodies[0];if(!b||b.rows.length<8)return;const f=document.createElement('input');
-f.className='filtre';f.placeholder='Filtrer cette liste';f.oninput=()=>[...b.rows].forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(f.value.toLowerCase()));
-(t.closest('.table-wrap')||t).before(f)})</script></body>"""
+f.className='filtre';f.placeholder='Filtrer cette liste';f.setAttribute('aria-label','Filtrer cette liste');f.oninput=()=>[...b.rows].forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(f.value.toLowerCase()));
+(t.closest('.table-wrap')||t).before(f)});
+const h=document.documentElement;const lire=()=>{try{return localStorage.getItem('theme')}catch(e){return null}};if(lire())h.dataset.theme=lire();
+const pied=document.querySelector('.nav-foot');if(pied){const b=document.createElement('button');b.type='button';b.className='theme';b.textContent='Mode clair ou sombre';
+b.onclick=()=>{const sombre=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;h.dataset.theme=sombre?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}};pied.append(b)}
+</script></body>"""
+
+ICONES = {
+    "/import": "M12 16V4M7 9l5-5 5 5M4 20h16", "/documents": "M6 3h9l4 4v14H6zM15 3v4h4", "/notes": "M3 6h18v12H3zM3 7l9 7 9-7",
+    "/rediger": "M4 20h4L20 8l-4-4L4 16z", "/nouveau-service": "M12 5v14M5 12h14", "/comptes": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",
+    "/supprimer": "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", "/sauvegarde": "M12 4v12M7 11l5 5 5-5M4 20h16", "/mot-de-passe": "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+    "/sortir": "M10 4H5v16h5M14 8l4 4-4 4M18 12H9", "/portail": "M4 5h16v14H4zM8 9h8M8 13h8",
+}
+
+
 ancien_layout = cp.layout
 
 
@@ -50,6 +86,10 @@ def layout(titre, active, contenu, message="", erreur=False):
         if u["role"] == "admin":
             liens.insert(0, ("/sauvegarde", "Sauvegarde"))
         page = page.replace("</nav>", "".join(f'<a href="{h}" class="nav-link"><span>{t}</span></a>' for h, t in liens) + "</nav>", 1)
+    for href, trace in ICONES.items():
+        page = page.replace(f'<a href="{href}" class="nav-link">', f'<a href="{href}" class="nav-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{trace}"/></svg>')
+    page = page.replace("<body>", ('<body>' if u else '<body class="connexion">') + '<a class="evitement" href="#contenu">Aller au contenu</a>', 1)
+    page = page.replace('<main class="container">', '<main class="container" id="contenu">', 1)
     page = page.replace("</main>", f'<footer class="signature">{cp.SIGNATURE}</footer></main>', 1)
     return page.replace("</body>", AJOUTS)
 
